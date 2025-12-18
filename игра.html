@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Офлайн-заметки</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .note-form {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+
+        .note-form input, .note-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .note-form textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .note-form button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .note-form button:hover {
+            background: #2980b9;
+        }
+
+        #clear-notes {
+            background: #e74c3c;
+        }
+
+        #clear-notes:hover {
+            background: #c0392b;
+        }
+
+        .note {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #3498db;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .note h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        .note p {
+            margin-bottom: 0;
+        }
+
+        .note-actions {
+            margin-top: 10px;
+        }
+
+        .note-actions button {
+            background: #95a5a6;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+
+        .note-actions button:hover {
+            background: #7f8c8d;
+        }
+
+        .note-actions button.delete {
+            background: #e74c3c;
+        }
+
+        .note-actions button.delete:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Мои заметки</h1>
+        <div class="note-form">
+            <input type="text" id="note-title" placeholder="Заголовок">
+            <textarea id="note-content" placeholder="Текст заметки..."></textarea>
+            <button id="save-note">Сохранить</button>
+            <button id="clear-notes">Очистить все</button>
+        </div>
+        <div class="notes-list" id="notes-container">
+            <!-- Заметки будут загружаться здесь -->
+        </div>
+    </div>
+
+    <script>
+        // Основной код приложения
+        document.addEventListener('DOMContentLoaded', function() {
+            const noteTitle = document.getElementById('note-title');
+            const noteContent = document.getElementById('note-content');
+            const saveButton = document.getElementById('save-note');
+            const clearButton = document.getElementById('clear-notes');
+            const notesContainer = document.getElementById('notes-container');
+
+            // Загрузка заметок при запуске
+            loadNotes();
+
+            // Сохранение заметки
+            saveButton.addEventListener('click', function() {
+                const title = noteTitle.value.trim();
+                const content = noteContent.value.trim();
+
+                if (title && content) {
+                    saveNote(title, content);
+                    noteTitle.value = '';
+                    noteContent.value = '';
+                    loadNotes();
+                } else {
+                    alert('Пожалуйста, заполните заголовок и текст заметки');
+                }
+            });
+
+            // Очистка всех заметок
+            clearButton.addEventListener('click', function() {
+                if (confirm('Вы уверены, что хотите удалить все заметки?')) {
+                    localStorage.removeItem('notes');
+                    notesContainer.innerHTML = '';
+                }
+            });
+
+            // Функция сохранения заметки
+            function saveNote(title, content) {
+                let notes = JSON.parse(localStorage.getItem('notes')) || [];
+                const newNote = {
+                    id: Date.now(),
+                    title: title,
+                    content: content,
+                    createdAt: new Date().toLocaleString()
+                };
+                notes.push(newNote);
+                localStorage.setItem('notes', JSON.stringify(notes));
+            }
+
+            // Функция загрузки заметок
+            function loadNotes() {
+                const notes = JSON.parse(localStorage.getItem('notes')) || [];
+                notesContainer.innerHTML = '';
+
+                if (notes.length === 0) {
+                    notesContainer.innerHTML = '<p>У вас пока нет заметок</p>';
+                    return;
+                }
+
+                notes.forEach(note => {
+                    const noteElement = document.createElement('div');
+                    noteElement.className = 'note';
+                    noteElement.innerHTML = `
+                        <h3>${note.title}</h3>
+                        <p>${note.content}</p>
+                        <small>Создано: ${note.createdAt}</small>
+                        <div class="note-actions">
+                            <button onclick="editNote(${note.id})">Редактировать</button>
+                            <button class="delete" onclick="deleteNote(${note.id})">Удалить</button>
+                        </div>
+                    `;
+                    notesContainer.appendChild(noteElement);
+                });
+            }
+
+            // Глобальные функции для кнопок в заметках
+            window.editNote = function(id) {
+                const notes = JSON.parse(localStorage.getItem('notes')) || [];
+                const note = notes.find(n => n.id === id);
+
+                if (note) {
+                    noteTitle.value = note.title;
+                    noteContent.value = note.content;
+
+                    // Удаляем старую заметку перед редактированием
+                    const updatedNotes = notes.filter(n => n.id !== id);
+                    localStorage.setItem('notes', JSON.stringify(updatedNotes));
+
+                    // Прокрутка к форме
+                    document.querySelector('.note-form').scrollIntoView();
+                }
+            };
+
+            window.deleteNote = function(id) {
+                if (confirm('Вы уверены, что хотите удалить эту заметку?')) {
+                    const notes = JSON.parse(localStorage.getItem('notes')) || [];
+                    const updatedNotes = notes.filter(note => note.id !== id);
+                    localStorage.setItem('notes', JSON.stringify(updatedNotes));
+                    loadNotes();
+                }
+            };
+        });
+
+        // Service Worker регистрация и код
+        if ('serviceWorker' in navigator) {
+            // Регистрируем Service Worker
+            window.addEventListener('load', function() {
+                // Встроенный Service Worker код
+                const swCode = `
+                    const CACHE_NAME = 'notes-app-v1';
+                    const ASSETS_TO_CACHE = [
+                        '/',
+                        '/index.html',
+                        '/styles.css',
+                        '/app.js'
+                    ];
+
+                    self.addEventListener('install', (event) => {
+                        event.waitUntil(
+                            caches.open(CACHE_NAME)
+                                .then((cache) => {
+                                    return cache.addAll(ASSETS_TO_CACHE);
+                                })
+                        );
+                    });
+
+                    self.addEventListener('fetch', (event) => {
+                        event.respondWith(
+                            caches.match(event.request)
+                                .then((response) => {
+                                    return response || fetch(event.request);
+                                })
+                        );
+                    });
+
+                    self.addEventListener('activate', (event) => {
+                        const cacheWhitelist = [CACHE_NAME];
+                        event.waitUntil(
+                            caches.keys().then((cacheNames) => {
+                                return Promise.all(
+                                    cacheNames.map((cacheName) => {
+                                        if (cacheWhitelist.indexOf(cacheName) === -1) {
+                                            return caches.delete(cacheName);
+                                        }
+                                    })
+                                );
+                            })
+                        );
+                    });
+                `;
+
+                // Создаем blob из кода Service Worker
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+
+                // Регистрируем Service Worker
+                navigator.serviceWorker.register(swUrl)
+                    .then(registration => {
+                         console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                    })
+                    .catch(err => {
+                        console.log('ServiceWorker registration failed: ', err);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

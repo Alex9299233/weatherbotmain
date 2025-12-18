@@ -1,0 +1,476 @@
+#:import Animation kivy.animation.Animation
+<MainScreen>:
+    FloatLayout:
+        canvas.before:
+            Rectangle:
+                pos: self.pos
+                size: root.width, root.height
+                source: "photo_2025-08-14_14-42-53.jpg"
+
+        Button:
+            text: "Выйти"
+            size_hint: None, None
+            size: 60, 40
+            pos: -1, 440
+            font_size: 14  # размер текста
+
+            background_normal: ''
+            background_color: (0, 0, 0, 0)  # Прозрачный фон
+
+            canvas.before:
+                Color:
+                    rgba: (0.5, 0.5, 0.5, 1)  # Цвет кнопки
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [0,]  # Скругление углов
+            on_press: app.stop()
+
+        Label:
+            text: 'Добро пожаловать!'
+            color: 0, 0, 0, 1
+            size_hint: None, None
+            size: 100, 50
+            font_size: 24  # размер текста
+            pos_hint: {'center_x': 0.5, 'center_y': 0.78}
+
+        Button:
+            text: "Создать КБЖУ"
+            color: 0, 0, 0, 1
+            size_hint: None, None
+            size: 150, 45
+            pos_hint: {'center_x': 0.5, 'center_y': 0.54}
+            font_size: 14  # размер текста
+
+            background_normal: ''
+            background_color: (0, 0, 0, 0)  # Прозрачный фон
+
+            canvas.before:
+                Color:
+                    rgba: (1, 1, 1, 1)  # Цвет кнопки
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [0,]  # Скругление углов
+
+                Color:
+                    rgba: (0, 0, 0, 1)  # Чёрный цвет контура
+                Line:
+                    width: 1  # Толщина контура в пикселях
+                    rectangle: (self.x, self.y, self.width, self.height)
+            on_press:
+                anim = Animation(opacity=0.8, size=(145,40), duration=0.1) + \
+                Animation(opacity=1, size=(150,45), duration=0.1)
+                anim.bind(on_complete=lambda *args: setattr(root.manager, 'current', 'first'))
+                anim.start(self)
+
+        Button:
+            text: "Норма воды"
+            color: 0, 0, 0, 1
+            size_hint: None, None
+            size: 150, 45
+            pos_hint: {'center_x': 0.5, 'center_y': 0.42}
+            font_size: 14  # размер текста
+
+            background_normal: ''
+            background_color: (0, 0, 0, 0)  # Прозрачный фон
+
+            canvas.before:
+                Color:
+                    rgba: (1, 1, 1, 1)  # Цвет кнопки
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [0,]  # Скругление углов
+
+                Color:
+                    rgba: (0, 0, 0, 1)  # Чёрный цвет контура
+                Line:
+                    width: 1  # Толщина контура в пикселях
+                    rectangle: (self.x, self.y, self.width, self.height)
+            on_press:
+                anim = Animation(opacity=0.8, size=(145,40), duration=0.1) + \
+                Animation(opacity=1, size=(150,45), duration=0.1)
+                anim.bind(on_complete=lambda *args: setattr(root.manager, 'current', 'second'))
+                anim.start(self)
+
+        Button:
+            text: "Норма КБЖУ "
+            color: 0, 0, 0, 1
+            size_hint: None, None
+            size: 150, 45
+            pos_hint: {'center_x': 0.5, 'center_y': 0.3}
+            font_size: 14  # размер текста
+
+            background_normal: ''
+            background_color: (0, 0, 0, 0)  # Прозрачный фон
+
+            canvas.before:
+                Color:
+                    rgba: (1, 1, 1, 1)  # Цвет кнопки
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [0,]  # Скругление углов
+
+                Color:
+                    rgba: (0, 0, 0, 1)  # Чёрный цвет контура
+                Line:
+                    width: 1  # Толщина контура в пикселях
+                    rectangle: (self.x, self.y, self.width, self.height)
+            on_press:
+                anim = Animation(opacity=0.8, size=(145,40), duration=0.1) + \
+                Animation(opacity=1, size=(150,45), duration=0.1)
+                anim.bind(on_complete=lambda *args: setattr(root.manager, 'current', 'third'))
+                anim.start(self)
+
+<FirstScreen>:
+    FloatLayout:
+        canvas.before:
+            Rectangle:
+                pos: self.pos
+                size: root.width, root.height
+                source: "photo_2025-08-14_14-42-53.jpg"
+
+        Button:
+            text: "Назад"
+            size_hint: None, None
+            size: 60, 40
+            pos: -1, 440
+            font_size: 14  # размер текста
+
+            background_normal: ''
+            background_color: (0, 0, 0, 0)  # Прозрачный фон
+
+            canvas.before:
+                Color:
+                    rgba: (0.5, 0.5, 0.5, 1)  # Цвет кнопки
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [0,]  # Скругление углов
+            on_press: root.manager.current = 'main'
+
+        Label:
+            text: 'Введите значения'
+            color: 0, 0, 0, 1
+            size_hint: None, None
+            size: 100, 50
+            font_size: 24  # размер текста
+            pos_hint: {'center_x': 0.5, 'center_y': 0.78}
+
+        TextInput:
+            id: my_input
+            hint_text: "Белки/кг веса"
+            input_filter: 'float'
+            multiline: False  # Однострочный ввод
+            size_hint: None, None
+            pos_hint: {'center_x': 0.5, 'center_y': 0.55}
+            size: 200, 50
+            font_size: 20
+            size_hint_y: None
+            height: 40
+            on_text: root.protein = float(self.text) if self.text else 0
+
+        TextInput:
+            id: my_input
+            hint_text: "Жиры/кг веса"
+            input_filter: 'float'
+            multiline: False  # Однострочный ввод
+            size_hint: None, None
+            pos_hint: {'center_x': 0.5, 'center_y': 0.45}
+            size: 200, 50
+            font_size: 20
+            size_hint_y: None
+            height: 40
+            on_text: root.fat = float(self.text) if self.text else 0
+
+        TextInput:
+            id: my_input
+            hint_text: "Углеводы/кг веса"
+            input_filter: 'float'
+            multiline: False  # Однострочный ввод
+            size_hint: None, None
+            pos_hint: {'center_x': 0.5, 'center_y': 0.35}
+            size: 200, 50
+            font_size: 20
+            size_hint_y: None
+            height: 40
+            on_text: root.starch = float(self.text) if self.text else 0
+
+        TextInput:
+            id: my_input
+            hint_text: "Вес"
+            input_filter: 'float'
+            multiline: False  # Однострочный ввод
+            size_hint: None, None
+            pos_hint: {'center_x': 0.5, 'center_y': 0.65}
+            size: 200, 50
+            font_size: 20
+            size_hint_y: None
+            height: 40
+            on_text: root.weight = float(self.text) if self.text else 0
+
+        Button:
+            text: "Создать КБЖУ"
+            color: 0, 0, 0, 1
+            size_hint: None, None
+            size: 150, 45
+            pos_hint: {'center_x': 0.5, 'center_y': 0.2}
+            font_size: 14  # размер текста
+
+            background_normal: ''
+            background_color: (0, 0, 0, 0)  # Прозрачный фон
+
+            canvas.before:
+                Color:
+                    rgba: (1, 1, 1, 1)  # Цвет кнопки
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [0,]  # Скругление углов
+
+                Color:
+                    rgba: (0, 0, 0, 1)  # Чёрный цвет контура
+                Line:
+                    width: 1  # Толщина контура в пикселях
+                    rectangle: (self.x, self.y, self.width, self.height)
+            on_press:
+                anim = Animation(opacity=0.8, size=(145,40), duration=0.1) + \
+                Animation(opacity=1, size=(150,45), duration=0.1)
+                anim.bind(on_complete=lambda *args: root.make_bgy())
+                anim.start(self)
+                root.manager.current = 'first_two'
+
+<First_TwoScreen>:
+    FloatLayout:
+        canvas.before:
+            Rectangle:
+                pos: self.pos
+                size: root.width, root.height
+                source: "photo_2025-08-14_14-42-53.jpg"
+        Label:
+            text: 'Результат'
+            color: 0, 0, 0, 1
+            size_hint: None, None
+            size: 100, 50
+            font_size: 24  # размер текста
+            pos_hint: {'center_x': 0.5, 'center_y': 0.78}
+        Button:
+            text: "Назад"
+            size_hint: None, None
+            size: 60, 40
+            pos: -1, 440
+            font_size: 14  # размер текста
+            background_normal: ''
+            background_color: (0, 0, 0, 0)  # Прозрачный фон
+            canvas.before:
+                Color:
+                    rgba: (0.5, 0.5, 0.5, 1)  # Цвет кнопки
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [0,]  # Скругление углов
+            on_press: root.manager.current = 'first'
+        Label:
+            text: f"Белки: {root.wprotein}"
+            color: 0, 0, 0, 1
+            size_hint: None, None
+            size: 100, 50
+            font_size: 24  # размер текста
+            pos_hint: {'center_x': 0.5, 'center_y': 0.6}
+        Label:
+            text: f"Жиры: {root.wfat}"
+            color: 0, 0, 0, 1
+            size_hint: None, None
+            size: 100, 50
+            font_size: 24  # размер текста
+            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+        Label:
+            text: f"Углеводы: {root.wstarch}"
+            color: 0, 0, 0, 1
+            size_hint: None, None
+            size: 100, 50
+            font_size: 24  # размер текста
+            pos_hint: {'center_x': 0.5, 'center_y': 0.4}
+        Label:
+            text: f"Калории: {root.calories}"
+            color: 0, 0, 0, 1
+            size_hint: None, None
+            size: 100, 50
+            font_size: 24  # размер текста
+            pos_hint: {'center_x': 0.5, 'center_y': 0.3}
+
+<SecondScreen>:
+    FloatLayout:
+        canvas.before:
+            Rectangle:
+                pos: self.pos
+                size: root.width, root.height
+                source: "photo_2025-08-14_14-42-53.jpg"
+
+        Label:
+            text: 'Введите свой вес'
+            color: 0, 0, 0, 1
+            size_hint: None, None
+            size: 100, 50
+            font_size: 24  # размер текста
+            pos_hint: {'center_x': 0.5, 'center_y': 0.78}
+
+        TextInput:
+            id: my_input
+            hint_text: "Вес"
+            input_filter: 'int'
+            multiline: False  # Однострочный ввод
+            size_hint: None, None
+            pos_hint: {'center_x': 0.5, 'center_y': 0.65}
+            size: 200, 50
+            font_size: 20
+            size_hint_y: None
+            height: 40
+            on_text: root.weight_water = int(self.text) if self.text else 0
+
+        Button:
+            text: "Назад"
+            size_hint: None, None
+            size: 60, 40
+            pos: -1, 440
+            font_size: 14  # размер текста
+            background_normal: ''
+            background_color: (0, 0, 0, 0)  # Прозрачный фон
+            canvas.before:
+                Color:
+                    rgba: (0.5, 0.5, 0.5, 1)  # Цвет кнопки
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [0,]  # Скругление углов
+            on_press: root.manager.current = 'main'
+
+        Button:
+            text: "Посчитать"
+            color: 0, 0, 0, 1
+            size_hint: None, None
+            size: 150, 45
+            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+            font_size: 14  # размер текста
+
+            background_normal: ''
+            background_color: (0, 0, 0, 0)  # Прозрачный фон
+
+            canvas.before:
+                Color:
+                    rgba: (1, 1, 1, 1)  # Цвет кнопки
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [0,]  # Скругление углов
+
+                Color:
+                    rgba: (0, 0, 0, 1)  # Чёрный цвет контура
+                Line:
+                    width: 1  # Толщина контура в пикселях
+                    rectangle: (self.x, self.y, self.width, self.height)
+            on_press:
+                anim = Animation(opacity=0.8, size=(145,40), duration=0.1) + \
+                Animation(opacity=1, size=(150,45), duration=0.1)
+                anim.bind(on_complete=lambda *args: root.make_water())
+                anim.start(self)
+                root.manager.current = 'second_two'
+
+<Second_TwoScreen>:
+    FloatLayout:
+        canvas.before:
+            Rectangle:
+                pos: self.pos
+                size: root.width, root.height
+                source: "photo_2025-08-14_14-42-53.jpg"
+
+        Label:
+            text: 'Результат'
+            color: 0, 0, 0, 1
+            size_hint: None, None
+            size: 100, 50
+            font_size: 24  # размер текста
+            pos_hint: {'center_x': 0.5, 'center_y': 0.78}
+
+        Label:
+            text: f"Ваша норма: {root.water_two} л"
+            color: 0, 0, 0, 1
+            size_hint: None, None
+            size: 100, 50
+            font_size: 24  # размер текста
+            pos_hint: {'center_x': 0.5, 'center_y': 0.6}
+
+        Button:
+            text: "Назад"
+            size_hint: None, None
+            size: 60, 40
+            pos: -1, 440
+            font_size: 14  # размер текста
+            background_normal: ''
+            background_color: (0, 0, 0, 0)  # Прозрачный фон
+            canvas.before:
+                Color:
+                    rgba: (0.5, 0.5, 0.5, 1)  # Цвет кнопки
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [0,]  # Скругление углов
+            on_press: root.manager.current = 'second'
+
+<ThirdScreen>:
+    FloatLayout:
+        canvas.before:
+            Rectangle:
+                pos: self.pos
+                size: root.width, root.height
+                source: "photo_2025-08-14_14-42-53.jpg"
+
+        Button:
+            text: "Назад"
+            size_hint: None, None
+            size: 60, 40
+            pos: -1, 440
+            font_size: 14  # размер текста
+
+            background_normal: ''
+            background_color: (0, 0, 0, 0)  # Прозрачный фон
+
+            canvas.before:
+                Color:
+                    rgba: (0.5, 0.5, 0.5, 1)  # Цвет кнопки
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [0,]  # Скругление углов
+            on_press: root.manager.current = 'main'
+
+        # Label:
+        #     text: 'Введите значения'
+        #     color: 0, 0, 0, 1
+        #     size_hint: None, None
+        #     size: 100, 50
+        #     font_size: 24  # размер текста
+        #     pos_hint: {'center_x': 0.5, 'center_y': 0.78}
+
+        # TextInput:
+        #     id: my_input
+        #     hint_text: "Рост"
+        #     input_filter: 'int'
+        #     multiline: False  # Однострочный ввод
+        #     size_hint: None, None
+        #     pos_hint: {'center_x': 0.5, 'center_y': 0.65}
+        #     size: 200, 50
+        #     font_size: 20
+        #     size_hint_y: None
+        #     height: 40
+        #     on_text: root.height = int(self.text) if self.text else 0
+
+
+
+
+
+
+
+
